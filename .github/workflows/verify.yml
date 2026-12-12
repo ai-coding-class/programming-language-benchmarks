@@ -10,4 +10,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: ./verify.sh
+      - run: ./run-linux.sh verify

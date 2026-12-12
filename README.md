@@ -56,3 +56,16 @@ Each warm-up and measured call must match the reference. The JSON contains raw s
 ## Attribution
 
 The timings in [our original Short](https://www.youtube.com/watch?v=MrKOcXO3FJ0) came from [Benjamin Dicken’s published benchmark](https://benjdd.com/languages2/). See [his source and scripts](https://github.com/bddicken/languages). We wrote the workloads and runner in this repository for the follow-up. Each run produces new data for the machine and toolchains that ran it. The loop here uses a different algorithm, so its timings cannot be compared directly to the Short.
+
+## Reproduce the Linux pilot
+
+On x86-64 Linux with Git, curl, tar and sha256sum, run these commands from the repository root.
+
+```sh
+./run-linux.sh verify
+./run-linux.sh benchmark
+```
+
+The first command downloads a checksum-verified Pixi release into `.tools/` and installs the [locked environment](pixi.lock) under `.pixi/`. The lock selects Clang 20.1.8, Node.js 22.23.5 and CPython 3.12.16. The second command reuses those tools for a full pilot and writes a JSON file under `results/`. Use an absolute path with `--output` to choose another location. These commands need network access on first use. They require no system package changes.
+
+Run all workers for a comparison in a single session. Record the commit with `git rev-parse HEAD` and keep the raw JSON. A repeat on another machine or another hosted session is a separate experiment.

@@ -8,3 +8,4 @@ __pycache__/
 results/
 *.tsv
 worker-c
+.pixi/
