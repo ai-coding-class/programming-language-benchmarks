@@ -10,7 +10,7 @@ Does the implementation that finishes an integer loop first also finish a transa
 | JavaScript on Node.js | [Worker](worker.mjs) |
 | Python on CPython | [Worker](worker.py) |
 
-**Pilot scope** — 1 million iterations and 100,000 records. See the [extended Linux pilot](MATRIX.md) for more languages, compiler settings and runtime comparisons. The billion-iteration experiment is still in development.
+**Pilot scope** — 1 million iterations and 100,000 records. See the [extended Linux pilot](MATRIX.md) for more languages, compiler settings and runtime comparisons. The [three-workload study](episode/README.md) adds one billion state updates and a prime sieve for 19 configurations. Its runner is separate from the pilot notebook.
 
 ## Try it on Kaggle
 
