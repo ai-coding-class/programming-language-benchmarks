@@ -11,3 +11,14 @@ jobs:
         with:
           persist-credentials: false
       - run: ./run-linux.sh verify
+      - name: Smoke test the pinned notebook on Linux
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          notebook = json.loads(Path("kaggle-pilot.ipynb").read_text())
+          scope = {"__name__": "__main__"}
+          for i, cell in enumerate(notebook["cells"]):
+              if cell["cell_type"] == "code":
+                  exec(compile("".join(cell["source"]), f"cell {i}", "exec"), scope)
+          PY

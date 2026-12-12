@@ -12,6 +12,20 @@ Does the implementation that finishes an integer loop first also finish a transa
 
 **Pilot scope** — 1 million iterations and 100,000 records. The billion-iteration experiment and the full language comparison are still in development.
 
+## Try it on Kaggle
+
+Download [the pilot notebook](https://github.com/ai-coding-class/programming-language-benchmarks/raw/refs/heads/main/kaggle-pilot.ipynb) and import it into a new Kaggle notebook. Choose a CPU session with Internet enabled and run all cells together. [Preview the notebook](kaggle-pilot.ipynb).
+
+It fetches [the pinned runner](https://github.com/ai-coding-class/programming-language-benchmarks/tree/31ec97358917070779aa54646ed95a878946c1f3), verifies the workloads, then checks that all 84 measurements and 168 warm-up timings are present. Each experiment writes three files under a timestamped folder in the notebook output.
+
+| File | Contents |
+| --- | --- |
+| `raw.json` | Timings in nanoseconds, inputs, output checks, host and tool versions |
+| `summary.csv` | Median and quartiles in milliseconds for all 12 comparisons |
+| `source.json` | Git revision and SHA-256 hashes for the lock file and raw data |
+
+GitHub Actions runs the same cells to test the workflow on Linux. CI timings are for diagnostics only.
+
 ## Run locally
 
 Use Linux or macOS with CPython 3.9+, Node.js 18+ and Clang with C17 support. No Python or npm packages are needed.
