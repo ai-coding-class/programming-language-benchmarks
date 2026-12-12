@@ -27,4 +27,6 @@ if ! check_bundle 2>/dev/null; then
     check_bundle || { echo 'Pixi archive checksum mismatch' >&2; exit 1; }
 fi
 tar -xzf "$bundle" -C .tools pixi
-exec .tools/pixi run --locked --clean-env "$task" "$@"
+.tools/pixi install --locked
+# Keep the locked tools first and expose basic system utilities to the wrappers.
+exec env -i HOME="$HOME" PATH="$PWD/.pixi/envs/default/bin:/usr/bin:/bin" "$task" "$@"
