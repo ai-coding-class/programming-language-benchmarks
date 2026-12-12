@@ -9,3 +9,5 @@ results/
 *.tsv
 worker-c
 .pixi/
+
+!matrix/ubuntu.tsv

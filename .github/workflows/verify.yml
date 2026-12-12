@@ -11,6 +11,7 @@ jobs:
         with:
           persist-credentials: false
       - run: ./run-linux.sh verify
+      - run: python3 -B test_matrix.py
       - name: Smoke test the pinned notebook on Linux
         run: |
           python3 - <<'PY'

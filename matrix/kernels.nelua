@@ -1,0 +1,32 @@
+## pragmas.nogc = true
+local function loop_checksum(n: uint32, s: uint32): uint32 <cexport, codename 'loop_checksum'>
+  local check: uint32 = 0
+  for i: uint32 = 0, <n do
+    s = uint32((((s << 5) | (s >> 27)) ~ i) + 0x9e3779b9_u32)
+    check = check ~ s
+  end
+  return check
+end
+local function transaction_report(p: *[0]uint8, n: usize, t: *[0]int64): boolean <cexport, codename 'transaction_report'>
+  if n % 11 ~= 0 then return false end
+  for k=0,127 do t[k]=0 end
+  for i: usize=0,<n,11 do
+    local a = int32(p[i])-48
+    local b = int32(p[i+1])-48
+    local k = (10*a+b)*2
+    if a<0 or a>9 or b<0 or b>9 or k>=128 or p[i+2]~=9 or p[i+10]~=10 or (p[i+3]~=43 and p[i+3]~=45) then
+      return false
+    end
+    local v: int64=0
+    for j=4,9 do
+      local d = int32(p[i+j])-48
+      if d<0 or d>9 then return false end
+      v=v*10+d
+    end
+    if p[i+3]==45 then v=-v end
+    t[k]=t[k]+1
+    t[k+1]=t[k+1]+v
+  end
+  return true
+end
+local function init() <cexport, entrypoint, codename 'kernels_init'> end

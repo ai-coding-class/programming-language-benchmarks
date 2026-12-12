@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@deno/linux-x64-glibc": "^2.9.2",
+    "@oven/bun-linux-x64": "^1.2.22"
+  }
+}
