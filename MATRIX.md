@@ -1,15 +1,17 @@
-# Running the extended CPU pilot
+# Extended CPU pilot · 53 configurations
 
-This is an experimental, single-session comparison on Linux x86-64. It uses the [same inputs and reference results](README.md#check-the-work) as the small pilot. The goal is to find out which results change with the workload, startup, compiler or runtime. The checks apply to one million state updates and a 100,000-row transaction report. They give no billion-step timings.
+For the four championship races, including primes and one billion steps, use the [episode runner](episode/README.md#run-the-full-study-on-kaggle).
+
+This pilot is a single-session comparison on Linux x86-64. It uses the [same inputs and reference results](README.md#check-the-work) as the small pilot. The goal is to find out which results change with the workload, startup, compiler or runtime. With all 53 configurations verified, the two jobs yield 205 comparisons per round and 1,435 measured samples over seven rounds. See the [exceptions](#reading-the-output) before comparing entries.
 
 ## Reproduce a session
 
-Use a **new disposable Kaggle CPU session** with Internet enabled, Ubuntu 24.04 and an empty working directory. The package step installs system packages as root inside that session. It downloads several gigabytes. Keep it off your personal machine. For the smaller local pilot see the [main instructions](README.md#run-locally). Use this notebook cell once in a fresh session. Replace `main` with the full Git commit for a particular run.
+Use a **new disposable Kaggle CPU session** with Internet enabled, Ubuntu 24.04 and an empty working directory. The package step installs system packages as root inside that session. It downloads several gigabytes. Keep it off your personal machine. For the smaller local pilot see the [main instructions](README.md#run-locally). Use this notebook cell once in a fresh session. This cell pins the [original extended pilot](https://github.com/ai-coding-class/programming-language-benchmarks/tree/b1886dda2480a780dcd04de44d7f932d4665a272).
 
 ```bash
 %%bash
 set -euo pipefail
-revision=main
+revision=b1886dda2480a780dcd04de44d7f932d4665a272
 git clone -q https://github.com/ai-coding-class/programming-language-benchmarks.git /tmp/languages
 cd /tmp/languages
 git checkout --detach "$revision"
@@ -25,7 +27,7 @@ Use `verify` instead of `measure` and omit the final line for a correctness chec
 
 ### Choosing what to compare
 
-[The registry](matrix/run.py) contains the actual compile commands, flags and worker entry points. Every worker implements both tasks. Where the file is called `kernels.*`, the implementation provides the loop and parser and uses the same [C wrapper](worker.c) for clocks, CLI, file loading and output. Handwritten assembly targets Linux x86-64 System V. It is one implementation of the contract. The compiler output is also saved separately.
+[The registry](matrix/run.py) contains the actual compile commands, flags and worker entry points. Most entries cover both jobs. The vectorized R entry is timed only for the sales report. Where the file is called `kernels.*`, the implementation provides the loop and parser and uses the same [C wrapper](worker.c) for clocks, CLI, file loading and output. The [handwritten assembly](matrix/kernels.S) targets Linux x86-64 System V. It is one implementation of the contract. The compiler output is also saved separately.
 
 | Question | Configurations to inspect |
 | --- | --- |

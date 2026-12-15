@@ -2,19 +2,51 @@
 
 [![Verify workloads](https://github.com/ai-coding-class/programming-language-benchmarks/actions/workflows/verify.yml/badge.svg)](https://github.com/ai-coding-class/programming-language-benchmarks/actions/workflows/verify.yml)
 
-Does the implementation that finishes an integer loop first also finish a transaction report first? This AI Coding Classroom pilot runs both jobs, checks every answer, and measures startup separately from warmed work.
+**Does the fastest program for a million steps still lead when the job changes?** AI Coding Classroom tested four challenges in one shared Kaggle CPU session. Each program ran separately. The cars in the video replay the measured times.
 
-| Implementation | Workloads |
-| --- | --- |
-| C with Clang | [Kernels](kernels.c) · [Timer and input](worker.c) |
-| JavaScript on Node.js | [Worker](worker.mjs) |
-| Python on CPython | [Worker](worker.py) |
+[Reproduce the four races](episode/README.md#run-the-full-study-on-kaggle) · [Build the standings](episode/README.md#build-the-standings) · [Try three programs locally](#run-locally) · [Tested revision](https://github.com/ai-coding-class/programming-language-benchmarks/tree/d6a8fef63409dd634b30bbb6ae19e9f642c70aab)
 
-**Pilot scope** — 1 million iterations and 100,000 records. See the [extended Linux pilot](MATRIX.md) for more languages, compiler settings and runtime comparisons. The [three-workload study](episode/README.md) adds one billion state updates and a prime sieve for 19 configurations. Its runner is separate from the pilot notebook.
+## The programming language championship
+
+| Race | What the program has to do | Entries on screen | Check |
+| --- | --- | ---: | --- |
+| 1. [Million-step sprint](#1-integer-loop) | Update one number a million times. Each step needs the previous result. | 39 | Checksum **3,201,154,045** |
+| 2. [Sales report](#2-transaction-report) | Parse 100,000 sales and refunds. Count transactions and total the cents in each category. | 39 | All **64** counts and **64** totals |
+| 3. [Prime numbers](episode/primes/) | Cross out multiples and find every prime through one million. | 19 | **78,498** primes, their sum and the largest prime |
+| 4. [Billion-step finale](episode/loop_reference.c) | Run the first loop for 1,000 times as many steps without restarting. | 19 | Checksum **2,921,110,212** |
+
+**Why 39 and then 19?** A car represents a particular program and toolchain. The first two races show 38 language setups plus one [handwritten x86-64 assembly entry](matrix/kernels.S). For that car, we wrote the processor instructions for the timed kernels directly. The last two use [19 setups chosen in advance](episode/protocol.py), including different ways to run JavaScript, Python and Lua. There was no qualifying cutoff. The [episode guide](episode/README.md#which-programs-race) explains how these groups fit into the larger experiment.
+
+**How do we rank the cars?** Sort each program’s seven launch-to-exit times from shortest to longest. The fourth time is its median. We order the cars by that value, with the lowest time first. A small lead can disappear on the next run. Check the [spread and timing method](episode/README.md#read-the-results) before drawing conclusions.
+
+## Pick a run
+
+| Goal | Start here | What runs |
+| --- | --- | --- |
+| Reproduce the championship | [Full study on Kaggle](episode/README.md) | Four races, seven shuffled rounds, 1,834 measurements including extra comparisons |
+| Check the basics on your machine | [Local pilot](#run-locally) or [small Kaggle notebook](#try-it-on-kaggle) | First two jobs in C (Clang), JavaScript (Node.js) and Python (CPython) |
+| Compare compilers and runtimes on the two short jobs | [Extended Linux pilot](MATRIX.md) | 53 configurations with [task and timer exceptions](MATRIX.md#reading-the-output) |
+
+The full study installs several gigabytes of tools inside a fresh disposable Kaggle session. For a quick check with tools already on your computer, use the local pilot.
+
+## Run locally
+
+Use Linux or macOS with CPython 3.9+, Node.js 18+ and Clang with C17 support. No Python or npm packages are needed.
+
+```sh
+git clone https://github.com/ai-coding-class/programming-language-benchmarks.git
+cd programming-language-benchmarks
+./verify.sh
+./benchmark.sh
+```
+
+- `./verify.sh` calls [setup.sh](setup.sh) to check tool versions, builds in a temporary directory and verifies eight edge cases and both full pilot inputs on each implementation. Stop here for a correctness check.
+- `./benchmark.sh` verifies the workers and writes a timestamped JSON file under `results/`. To choose a file, run `./benchmark.sh --output my-run.json` with a new filename.
+- Inspect the pilot sources in [C](kernels.c) with its [driver](worker.c), [JavaScript](worker.mjs) and [Python](worker.py). The [episode checks](episode/README.md#check-locally) also cover prime numbers and the measurement schedule.
 
 ## Try it on Kaggle
 
-Download [the pilot notebook](https://github.com/ai-coding-class/programming-language-benchmarks/raw/refs/heads/main/kaggle-pilot.ipynb) and import it into a new Kaggle notebook. Choose a CPU session with Internet enabled and run all cells together. [Preview the notebook](kaggle-pilot.ipynb).
+For the three-program pilot, download [the pilot notebook](https://github.com/ai-coding-class/programming-language-benchmarks/raw/refs/heads/main/kaggle-pilot.ipynb) and import it into a new Kaggle notebook. Choose a CPU session with Internet enabled and run all cells together. [Preview the notebook](kaggle-pilot.ipynb).
 
 It fetches [the pinned runner](https://github.com/ai-coding-class/programming-language-benchmarks/tree/31ec97358917070779aa54646ed95a878946c1f3), verifies the workloads, then checks that all 84 measurements and 168 warm-up timings are present. Each experiment writes three files under a timestamped folder in the notebook output.
 
@@ -25,22 +57,6 @@ It fetches [the pinned runner](https://github.com/ai-coding-class/programming-la
 | `source.json` | Git revision and SHA-256 hashes for the lock file and raw data |
 
 GitHub Actions runs the same cells to test the workflow on Linux. CI timings are for diagnostics only.
-
-## Run locally
-
-Use Linux or macOS with CPython 3.9+, Node.js 18+ and Clang with C17 support. No Python or npm packages are needed.
-
-```sh
-git clone https://github.com/ai-coding-class/programming-language-benchmarks.git
-cd programming-language-benchmarks
-./setup.sh
-./verify.sh
-./benchmark.sh
-```
-
-- `setup.sh` checks the tools on your path and prints their versions. It leaves your system unchanged.
-- `verify.sh` runs the tests, builds in a temporary directory and checks eight edge cases and both full pilot inputs on every implementation.
-- `benchmark.sh` verifies the workers before collecting samples. By default it writes a timestamped JSON file under `results/`. To choose a file, run `./benchmark.sh --output my-run.json`. Use a new filename for each run.
 
 ## Check the work
 
